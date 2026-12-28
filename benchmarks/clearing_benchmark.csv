@@ -1,0 +1,3 @@
+benchmark,events,total_ms,throughput_events_per_sec,mean_us,min_us,p50_us,p95_us,p99_us,p99_9_us,max_us
+"Benchmark A: Pure Core (Upsert + Evaluate/Clear)",100000,27.959,3576729.796,0.223,0.100,0.200,0.400,0.700,1.500,341.300
+"Benchmark B: Full Verified Wire Pipeline (HMAC + Replay + Deserialize + Clear + SHA256 Audit)",100000,212.334,470955.248,2.069,1.600,1.800,3.300,4.900,17.900,263.600
