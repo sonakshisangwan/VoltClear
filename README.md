@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="VoltClear — Offline-First Autonomous Microgrid Load Re-Balancer" width="100%"/>
+<img src="assets/banner.svg?v=2" alt="VoltClear — Offline-First Autonomous Microgrid Load Re-Balancer" width="100%"/>
 
 <br/>
 
