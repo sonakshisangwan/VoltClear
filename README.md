@@ -47,13 +47,13 @@
 
 ---
 
-### Why VoltClear
+### Overview
 
-India's grid operates inside a narrow **49.90–50.05 Hz** band around **50.00 Hz** nominal (CERC IEGC 2023). In low-inertia, solar-heavy microgrids, a sudden generation drop pushes bus frequency below **49.4 Hz in under 1 second**—long before cloud SCADA polling (**2–10 s**) or human dispatch can react, and cloud links fail entirely during storms or telecom outages.
+Power grids regulated under CERC IEGC 2023 operate inside a tight **49.90–50.05 Hz** band around **50.00 Hz** nominal. In low-inertia, solar-heavy microgrids, a sudden generation drop pushes bus frequency below **49.4 Hz in under 1 second**—far faster than cloud SCADA polling (**2–10 s**) or manual dispatch can respond, and external links fail altogether during storms or telecom outages.
 
-Legacy Under-Frequency Load Shedding (UFLS) relays react locally, but blindly disconnect entire distribution feeders across fixed stages (`49.4 / 49.2 / 49.0 / 48.8 Hz`), blacking out hospitals alongside EV chargers and air conditioners.
+Legacy Under-Frequency Load Shedding (UFLS) relays act locally, but blindly trip entire feeders across fixed stages (`49.4 / 49.2 / 49.0 / 48.8 Hz`), disconnecting hospitals alongside EV chargers and air conditioners.
 
-**VoltClear** moves autonomous balancing directly onto the local substation LAN as a pure C++17 daemon over UDP: batteries discharge first, deferrable Tier-3 EV/HVAC loads curtail next, and Tier-0 life-safety loads stay structurally unreachable by auto-shed logic.
+**VoltClear** runs autonomous load balancing directly on the local substation LAN as a zero-dependency C++17 daemon over UDP. Batteries discharge first, deferrable Tier-3 EV/HVAC loads curtail next, and Tier-0 life-safety assets stay structurally unreachable by automatic shedding logic.
 
 ---
 
@@ -89,11 +89,11 @@ Measured on a single consumer CPU core (`g++ -std=c++17 -O3 -Wall -Wextra -Wpeda
 
 ### 500-Node Twin-Grid Simulation
 
-Evaluated over live local UDP (`127.0.0.1:9100`) on a **5 MW urban microgrid** (1 Tier-0 Hospital `450 kW`, 5 Tier-1 Essential hubs `450 kW`, 200 Tier-2 Commercial/Residential `2,100 kW`, 214 Tier-3 EV/HVAC `2,000 kW`, 80 Solar/BESS supply nodes) using discrete swing-equation physics (`dt = 20 ms`, `H = 3.5 s`) and a realistic **40 ms physical actuator delay**.
+Evaluated over live local UDP (`127.0.0.1:9100`) on a **5 MW urban microgrid** (1 Tier-0 Hospital `450 kW`, 5 Tier-1 Essential hubs `450 kW`, 200 Tier-2 Commercial/Residential `2,100 kW`, 214 Tier-3 EV/HVAC `2,000 kW`, 80 Solar/BESS supply nodes) using discrete swing-equation physics (`dt = 20 ms`, `H = 3.5 s`) and a **40 ms physical actuator delay**.
 
 #### Scenario 1 — 35% Supply Shock (`-1,750 kW`) + Internet Outage + Live Cyber Attack
 
-At `t = 2.0 s`, 35% of online generation trips alongside a complete cloud outage. At `t = 4.0 s`, a tampered Tier-0 Hospital shed packet and an exact replay of a valid earlier frame are injected over UDP.
+At `t = 2.0 s`, 35% of online generation trips alongside a full cloud outage. At `t = 4.0 s`, a tampered Tier-0 Hospital shed packet and an exact replay of a previously valid frame are injected over UDP.
 
 | Metric | Legacy Reactive Grid (4-Stage UFLS) | VoltClear Autonomous Grid |
 | :--- | :---: | :---: |
@@ -116,7 +116,7 @@ At `t = 2.0 s`, 35% of online generation trips alongside a complete cloud outage
 
 #### Scenario 2 — Poisoned ML Forecast Bypass (`-1,250 kW` Trip + False `+100 kW` Surplus)
 
-When corrupted forecasts report a `+100 kW` surplus during an active `-1,250 kW` generation loss, the Legacy grid sheds 25% of hospital load (`337.5 / 450 kW`, `49.532 Hz`). VoltClear's deterministic RoCoF interlock overrides ML via `DROOP_FALLBACK`, dispatches `1,000 kW` BESS + `379.8 kW` Tier-3 curtailment, and stabilizes at **`50.045 Hz`** with **100% Tier-0 uptime**.
+When corrupted forecasts report a `+100 kW` surplus during an active `-1,250 kW` generation loss, the legacy grid sheds 25% of hospital load (`337.5 / 450 kW`, `49.532 Hz`). VoltClear's deterministic RoCoF interlock overrides ML via `DROOP_FALLBACK`, dispatches `1,000 kW` BESS + `379.8 kW` Tier-3 curtailment, and stabilizes at **`50.045 Hz`** with **100% Tier-0 uptime**.
 
 <p align="center">
   <img src="benchmarks/fig4_rocof_fallback.png" alt="Deterministic RoCoF Interlock Bypassing Poisoned ML Forecast" width="84%"/>
@@ -126,7 +126,7 @@ When corrupted forecasts report a `+100 kW` surplus during an active `-1,250 kW`
 
 ### `VoltClear-v1` Wire Protocol
 
-Fixed **48-byte Big-Endian** frame fitting inside a single 64-byte CPU cache line with zero heap allocation, explicit bit-shift serialization (zero `memcpy` padding or endianness UB), integer millihertz (`freq_mHz`), and verified byte-for-byte parity between C++17 and Python (`>BBHQIiiII16s`).
+Fixed **48-byte Big-Endian** frame fitting inside a single 64-byte CPU cache line with zero heap allocation, explicit bit-shift serialization (no `memcpy` padding or endianness UB), integer millihertz (`freq_mHz`), and byte-for-byte parity between C++17 and Python (`>BBHQIiiII16s`).
 
 <p align="center">
   <img src="assets/wire.png" alt="VoltFrame 48-Byte Wire Format" width="100%"/>
@@ -157,11 +157,11 @@ Fixed **48-byte Big-Endian** frame fitting inside a single 64-byte CPU cache lin
 ### Build & Run
 
 <details>
-<summary><strong>Repository Structure &amp; PowerShell Build Commands (Windows MinGW/UCRT64)</strong></summary>
+<summary><strong>Repository Structure &amp; Build Commands (Windows MinGW/UCRT64 &amp; Linux)</strong></summary>
 
 ```text
 voltclear/
-├── assets/               # Soft pastel-pink banner, architecture & wire diagrams
+├── assets/               # Banner, architecture, and wire-format diagrams
 ├── core/
 │   ├── include/          # volt_frame, sha256, frame_security, audit_ledger, clearing_engine, udp_transport
 │   ├── src/              # C++17 implementations, voltclear_daemon, benchmark_clearing, demos
@@ -175,7 +175,7 @@ voltclear/
 ```
 
 ```powershell
-# 1. Run Unit Tests (Modules 1–3)
+# 1. Run Unit Tests
 g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic -Werror -Icore/include core/src/volt_frame.cpp core/tests/test_volt_frame.cpp -o test_volt_frame.exe
 .\test_volt_frame.exe
 
@@ -201,3 +201,8 @@ python sim/plot_results.py
 
 ---
 
+### Status & Engineering Boundaries
+
+- [x] **Core Engine &amp; Testbed:** 48-byte `VoltFrame`, constant-time HMAC-SHA256 + 64-bit `ReplayGuard`, SHA-256 `AuditLedger`, C++17 Priority Clearing Core + RoCoF Interlock, 100k-event benchmark, live UDP daemon, and 500-node twin-grid simulator.
+- [ ] **Local Control Room (In Progress):** Real-time split-screen Flask/WebSocket dashboard for offline fault injection, spoof/replay attack triggers, and live SHA-256 audit-chain inspection.
+- **Scope &amp; Deployment Notes:** The current testbed models a lumped single-bus swing equation (constant inertia `H`, excluding multi-bus AC optimal power flow and voltage harmonics). Substation integration starts in Shadow Advisory Mode via Modbus TCP / IEEE 2030.5 edge gateways with scheduled session key rotation before 32-bit `seq_nonce` wraparound.
