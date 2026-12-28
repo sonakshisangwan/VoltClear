@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 220" width="1100" height="220">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9FB" />
+      <stop offset="55%" stop-color="#FFF0F5" />
+      <stop offset="100%" stop-color="#FFE4EC" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FADADD" />
+      <stop offset="50%" stop-color="#F8C8DC" />
+      <stop offset="100%" stop-color="#FFC2D4" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="2" y="2" width="1096" height="216" rx="18" fill="url(#bg)" stroke="#F2B5C8" stroke-width="1.5" />
+
+  
+  <line x1="48" y1="168" x2="1052" y2="168" stroke="#F8C8DC" stroke-width="1" stroke-dasharray="4 6" />
+  <line x1="48" y1="138" x2="1052" y2="138" stroke="#FFE4EC" stroke-width="1" />
+
+  
+  <path d="M 700 132 L 760 132 L 778 148 L 796 135 L 822 132 L 1040 132" fill="none" stroke="#E89AB2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="778" cy="148" r="4" fill="#FFC2D4" stroke="#E48DA8" stroke-width="1.5" />
+  <circle cx="1040" cy="132" r="4.5" fill="#F8C8DC" stroke="#E48DA8" stroke-width="1.5" />
+  <text x="1040" y="118" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#6D5661">50.00 Hz NOMINAL  ·  49.968 Hz HOLD</text>
+
+  
+  <rect x="48" y="34" width="234" height="26" rx="13" fill="#FADADD" stroke="#F2B5C8" stroke-width="1" />
+  <text x="165" y="51" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="0.8" fill="#3B2B33">CODEBUILD 2.0  ·  VOLTCLEAR-V1</text>
+
+  
+  <text x="48" y="106" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8" fill="#3B2B33">VoltClear</text>
+  <text x="48" y="138" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#6D5661">Offline-First Autonomous Microgrid Load Re-Balancer in Pure C++17</text>
+
+  
+  <rect x="48" y="180" width="160" height="4" rx="2" fill="url(#accent)" />
+  <text x="224" y="186" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#6D5661">48-Byte Binary UDP  ·  HMAC-SHA256  ·  64-Bit ReplayGuard  ·  RoCoF Safety Interlock</text>
+</svg>
